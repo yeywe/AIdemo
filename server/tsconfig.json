@@ -1,0 +1,35 @@
+{
+  // 针对 Node.js 后端的 TypeScript 配置
+  "compilerOptions": {
+    // ===== 文件布局：源码放在 src，编译输出到 dist =====
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // ===== 运行环境：Node.js，使用 CommonJS 模块 =====
+    "module": "commonjs",
+    "target": "es2019",
+
+    // Node.js 类型声明，方便使用内置模块和全局对象
+    "types": ["node"],
+    "lib": ["es2020"],
+
+    // ===== 输出选项：生成声明文件和 sourcemap，方便调试和类型提示 =====
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // ===== 严格类型检查：保持官方推荐的一些严格选项 =====
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "strict": true,
+
+    // 允许像写 ESModule 一样去导入 CommonJS 包（例如 import axios from "axios"）
+    "esModuleInterop": true,
+
+    // 后端项目不需要 JSX，保留一些常用性能选项
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  },
+  // 指定编译 src 目录下的 TypeScript 源码
+  "include": ["src"]
+}
